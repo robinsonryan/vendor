@@ -1,0 +1,72 @@
+format: pact/1
+shape: vendor
+model: RobinsonRyan\Vendor\Models\Vendor
+key: uuid7
+tenant: tenant_id
+timestamps: true
+
+label: Vendor
+label_plural: Vendors
+
+# The package ships this shape so an application with Pact installed gets the
+# vendor contract — validation per context, resource output, the index page's
+# query contract, TypeScript — without restating it. Applications extend it
+# (`extends: vendor::vendor`) and override; they never edit it.
+
+fields:
+  name:
+    type: text
+    label: Vendor name
+    rules: [max: 255]
+  code:
+    type: text
+    nullable: true
+    optional: true
+    label: Vendor code
+    help: Your own reference for this vendor. Must be unique.
+    rules: [max: 50, unique]
+    messages:
+      unique: This vendor code is already in use.
+  type:
+    type: vocabulary
+    vocabulary: vendor_type
+    default: supplier
+  status:
+    type: vocabulary
+    vocabulary: vendor_status
+    default: active
+  website:
+    type: url
+    nullable: true
+    optional: true
+    rules: [max: 255]
+  notes:
+    type: textarea
+    nullable: true
+    optional: true
+    rules: [max: 5000]
+    contexts:
+      list: { hidden: true }
+  metadata:
+    type: json
+    nullable: true
+    optional: true
+    contexts:
+      list: { hidden: true }
+
+# A vendor's contact and address are not columns: since 0.4.0 they live on the
+# vendor's hey-you party (its contact points and addresses), so the shape
+# carries that party instead of restating them. Writes go through
+# `VendorContact`, never through this relation.
+relations:
+  party:
+    kind: has_one
+    shape: hey-you::party
+    nullable: true
+
+query:
+  filters: [name, code, type, status]
+  sorts: [name, code, created_at]
+  default_sort: name
+  fields: true
+  per_page: { default: 25, max: 100 }

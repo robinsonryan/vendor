@@ -4,6 +4,8 @@ includes:
 parameters:
     paths:
         - src
+        # Fixture consumer models are the only classes that use the package's
+        # traits; without them PHPStan reports trait.unused.
         - tests/Fixtures
     level: 8
     # Pin analysis to the declared floor. Without it the package is developed on

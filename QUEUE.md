@@ -11,7 +11,12 @@
 - **Why deferred**: harness-wide decision made first; per-package constraint widening is independent work
 - **Context**: current: php ^8.3, pest ^3.0|^4.0. Widen composer constraints to include pest ^5 / phpunit ^13 / php 8.4+ and run the suite on the new matrix. Research + decisions: $CLAUDE_HARNESS_DIR/notes/harness-health-research-2026-08.md
 
-### Take taxon 0.5.0, then sweep this package for UUID7 violations
+## Blocked
+
+## Archive
+
+### ~~Take taxon 0.5.0, then sweep this package for UUID7 violations~~ — RESOLVED 2026-09-15
+- **Resolved by**: `178f923` — the canonical HasUuidPrimaryKey trait lets PostgreSQL generate the key, an upgrade migration sets the uuidv7() default on 0.1.x installs, and taxon is consumed by tag at ^0.6.0. First released in 0.2.0; this entry was filed on a branch that never merged, so it is archived as found done.
 
 - **Added**: 2026-08-17 · UUID7 compliance build, fleet survey. Source contract:
   `~/dev/sites/modern/afwd/docs/plans/uuid7-compliance.md` (§1 fleet state, §2 canonical trait)
@@ -125,7 +130,3 @@ table names it correctly.
 
 Files actually read for the above: `composer.json` (no `composer.lock` exists),
 `src/Models/Vendor.php`, `QUEUE.md`, and the directory listing showing no `vendor/`.
-
-## Blocked
-
-## Archive

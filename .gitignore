@@ -2,6 +2,7 @@
 /node_modules/
 /.phpunit.cache/
 /.idea/
+start.log
 /.vscode/
 .DS_Store
 composer.lock

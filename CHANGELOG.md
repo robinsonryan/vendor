@@ -8,6 +8,9 @@ On `0.x`, every minor release may break.
 
 ## [Unreleased]
 
+### Changed
+- Installs alongside hey-you 0.3 and taxon 0.7: the constraints are now `robinsonryan/hey-you` `^0.2.2 || ^0.3.0` and `robinsonryan/taxon` `^0.6.0 || ^0.7`. The suite passes on both new releases. No code change
+
 ## [0.4.2] - 2026-11-01
 
 ### Fixed

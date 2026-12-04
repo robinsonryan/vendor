@@ -8,6 +8,14 @@ On `0.x`, every minor release may break.
 
 ## [Unreleased]
 
+### Added
+- **The vendor shape and its two vocabularies, for applications that have Pact.** `resources/pact/shapes/vendor.yaml`, `vendor_type.yaml` and `vendor_status.yaml` state the vendor contract once, and the service provider hands them to Pact under the `vendor` namespace when `robinsonryan/pact` is installed. An application extends `vendor::vendor` instead of restating vendors in a form request, a resource and a TypeScript interface. The two vocabularies are backed by the taxon definitions, not copied lists. This package still does not require Pact; without it nothing is registered
+- The shape carries no contact or address field. Those have lived on the vendor's hey-you party since 0.4.0, so the shape has a `party` relation to hey-you's `hey-you::party` shape instead, and a vendor's read output includes its party. Writing a contact still goes through `VendorContact`
+- The suite compiles the shape with Pact (now a dev dependency) beside hey-you's party shape, and fails if the shape declares a field the vendors table does not hold
+
+### Upgrading
+- Nothing to migrate. A minor release under caret-on-zero because an application that has Pact now gets the vendor shape and its vocabularies registered at boot
+
 ### Changed
 - Installs alongside hey-you 0.3 and taxon 0.7: the constraints are now `robinsonryan/hey-you` `^0.2.2 || ^0.3.0` and `robinsonryan/taxon` `^0.6.0 || ^0.7`. The suite passes on both new releases. No code change
 

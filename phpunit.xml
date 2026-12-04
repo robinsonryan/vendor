@@ -12,6 +12,9 @@
         <testsuite name="Unit">
             <directory>tests/Unit</directory>
         </testsuite>
+        <testsuite name="Pact">
+            <directory>tests/Pact</directory>
+        </testsuite>
     </testsuites>
     <source>
         <include>

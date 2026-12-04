@@ -35,61 +35,6 @@ fields:
     type: vocabulary
     vocabulary: vendor_status
     default: active
-  contact_name:
-    type: text
-    nullable: true
-    optional: true
-    label: Contact name
-    rules: [max: 255]
-  contact_email:
-    type: email
-    nullable: true
-    optional: true
-    label: Contact email
-    rules: [max: 255]
-  contact_phone:
-    # Deliberately `text`, not `phone`: the column is a plain string and the
-    # package accepts extensions and non-US numbers as typed. An application
-    # that wants E.164 overrides the type in its own shape.
-    type: text
-    nullable: true
-    optional: true
-    label: Contact phone
-    rules: [max: 50]
-  address_line_1:
-    type: text
-    nullable: true
-    optional: true
-    label: Address line 1
-    rules: [max: 255]
-  address_line_2:
-    type: text
-    nullable: true
-    optional: true
-    label: Address line 2
-    rules: [max: 255]
-  city:
-    type: text
-    nullable: true
-    optional: true
-    rules: [max: 100]
-  state:
-    type: text
-    nullable: true
-    optional: true
-    label: State or province
-    rules: [max: 100]
-  postal_code:
-    type: text
-    nullable: true
-    optional: true
-    label: Postal code
-    rules: [max: 20]
-  country:
-    type: text
-    nullable: true
-    optional: true
-    rules: [max: 100]
   website:
     type: url
     nullable: true
@@ -108,6 +53,16 @@ fields:
     optional: true
     contexts:
       list: { hidden: true }
+
+# A vendor's contact and address are not columns: since 0.4.0 they live on the
+# vendor's hey-you party (its contact points and addresses), so the shape
+# carries that party instead of restating them. Writes go through
+# `VendorContact`, never through this relation.
+relations:
+  party:
+    kind: has_one
+    shape: hey-you::party
+    nullable: true
 
 query:
   filters: [name, code, type, status]
